@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIGER BOT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif;padding:18px}
+header{text-align:center;color:#e8b83f;font-size:27px;font-weight:bold;padding:22px}
+.card{background:#1d1d1d;border:1px solid #b58a32;border-radius:15px;padding:17px;margin:14px 0}
+h2{color:#e8b83f;font-size:19px}
+.balance{font-size:32px;color:#e8bd48;text-align:center}
+button,select{background:#c99a32;color:#111;border:0;padding:13px;border-radius:9px;font-weight:bold;margin:5px}
+button{cursor:pointer}
+select{width:100%}
+.row{display:flex;justify-content:space-around;flex-wrap:wrap}
+.small{color:#aaa;font-size:13px}
+#history{font-size:14px;line-height:2}
+</style>
+</head>
+<body>
+<header>🐅 TIGER BOT</header>
+<div class="card">
+<h2>الرصيد التجريبي</h2>
+<div class="balance" id="balance">500.00 ريال</div>
+<p class="small" style="text-align:center">حساب تجريبي - لا توجد أموال حقيقية</p>
+</div>
+<div class="card">
+<h2>لوحة التداول</h2>
+<label>قيمة الصفقة (ريال)</label>
+<select id="amount">
+<option value="10">10 ريال</option>
+<option value="20">20 ريال</option>
+<option value="50">50 ريال</option>
+<option value="100">100 ريال</option>
+</select>
+<label>مدة الصفقة</label>
+<select id="duration">
+<option>30 ثانية</option>
+<option>1 دقيقة</option>
+<option>5 دقائق</option>
+<option>15 دقيقة</option>
+</select>
+<div class="row">
+<button onclick="trade('شراء')">شراء تجريبي</button>
+<button onclick="trade('بيع')">بيع تجريبي</button>
+</div>
+<p id="status" class="small">جاهز للتجربة</p>
+</div>
+<div class="card">
+<h2>تحليل السوق</h2>
+<p>حالة السوق: <span style="color:#e8bd48">بانتظار بيانات السوق</span></p>
+<p class="small">لا توجد بيانات أسعار مباشرة متصلة حاليًا. لا تعتبر هذه الشاشة إشارة تداول حقيقية.</p>
+</div>
+<div class="card">
+<h2>ملخص الصفقات</h2>
+<p>عدد الصفقات: <span id="count">0</span></p>
+<p>إجمالي المبالغ التجريبية: <span id="total">0</span> ريال</p>
+</div>
+<div class="card">
+<h2>سجل العمليات</h2>
+<div id="history">لا توجد صفقات حتى الآن</div>
+</div>
+<script>
+let balance=500,count=0,total=0;
+function update(){
+document.getElementById('balance').textContent=balance.toFixed(2)+' ريال';
+document.getElementById('count').textContent=count;
+document.getElementById('total').textContent=total;
+}
+function trade(type){
+let amount=Number(document.getElementById('amount').value);
+if(amount>balance){
+document.getElementById('status').textContent='الرصيد التجريبي غير كافٍ';
+return;
+}
+balance-=amount;
+count++;
+total+=amount;
+update();
+document.getElementById('status').textContent='تم تسجيل '+type+' تجريبيًا، وليس تنفيذ أمر حقيقي.';
+let history=document.getElementById('history');
+if(count===1)history.innerHTML='';
+history.innerHTML='<div>'+type+' تجريبي - '+amount+' ريال - '+new Date().toLocaleTimeString('ar-SA')+'</div>'+history.innerHTML;
+}
+</script>
+</body>
+</html>
